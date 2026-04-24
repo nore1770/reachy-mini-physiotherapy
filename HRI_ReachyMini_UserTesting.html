@@ -1,0 +1,1058 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reach Motivation – User Test Card</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;1,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --lavender: #B5ADC7;
+    --burgundy: #502F32;
+    --mint: #C3E3B0;
+    --olive: #687B3D;
+    --bone: #F5F0E8;
+    --bone-dark: #EBE4D6;
+    --bone-mid: #D9CFBE;
+    --text: #2A1F20;
+    --text-mid: #7A6A5A;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  @media print {
+    body { padding: 0; background: var(--bone); }
+    .page { page-break-after: always; margin: 0; box-shadow: none; border-radius: 0; }
+    .no-print { display: none; }
+  }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bone-dark);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 40px;
+  }
+
+  .page {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    background: var(--bone);
+    border: 2px solid var(--burgundy);
+    border-radius: 6px;
+    overflow: hidden;
+    box-shadow: 8px 8px 0 var(--burgundy);
+  }
+
+  /* ── HEADER ── */
+  .card-header {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    border-bottom: 2px solid var(--burgundy);
+  }
+
+  .header-label {
+    background: var(--burgundy);
+    color: var(--bone);
+    padding: 28px 32px;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+  }
+
+  .header-label .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--lavender);
+    margin-bottom: 8px;
+    opacity: 0.85;
+  }
+
+  /* Title: each word on same line, different colors */
+  .header-label h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 52px;
+    line-height: 1.05;
+    letter-spacing: 0.02em;
+  }
+
+  .header-label h1 .word-user  { color: var(--bone); }
+  .header-label h1 .word-test  { color: var(--mint); }
+  .header-label h1 .word-card  { color: var(--lavender); }
+
+  .header-meta {
+    padding: 24px 32px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    align-content: start;
+    background: var(--bone);
+  }
+
+  .meta-field {
+    border-bottom: 1.5px solid var(--bone-mid);
+    padding-bottom: 8px;
+  }
+
+  .meta-field label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    display: block;
+    margin-bottom: 5px;
+  }
+
+  .meta-field .value {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+    min-height: 18px;
+  }
+
+  /* ── BODY GRID ── */
+  .card-body {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .section {
+    padding: 32px;
+    border-right: 2px solid var(--burgundy);
+    border-bottom: 2px solid var(--burgundy);
+    background: var(--bone);
+  }
+
+  .section.dark {
+    background: var(--bone-dark);
+  }
+
+  .section:nth-child(even) { border-right: none; }
+  .section:nth-last-child(-n+2) { border-bottom: none; }
+
+  /* section-tag and section-title on the SAME LINE */
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+
+  .section-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    white-space: nowrap;
+  }
+
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 24px;
+    letter-spacing: 0.04em;
+    line-height: 1;
+    color: var(--burgundy);
+  }
+
+  /* ── SCENARIO ── */
+  .scenario-section {
+    grid-column: 1 / -1;
+    border-right: none;
+    background: var(--burgundy);
+    padding: 32px;
+    border-bottom: 2px solid var(--burgundy);
+  }
+
+  .scenario-section .section-tag { color: var(--lavender); opacity: 0.8; }
+  .scenario-section .section-title { color: var(--mint); }
+
+  .scenario-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 4px;
+  }
+
+  .scenario-block h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 8px;
+    opacity: 0.85;
+  }
+
+  .scenario-block p {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #C8B8B0;
+    font-weight: 300;
+  }
+
+  .condition-pill {
+    display: inline-block;
+    padding: 4px 12px;
+    border-radius: 2px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-right: 8px;
+    margin-bottom: 8px;
+  }
+
+  .pill-a { background: var(--mint); color: var(--burgundy); }
+  .pill-b { background: transparent; color: var(--lavender); border: 1px solid var(--lavender); }
+
+  /* ── HYPOTHESIS ── */
+  .hypothesis-box {
+    border: 1.5px solid var(--bone-mid);
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+    background: var(--bone-dark);
+  }
+
+  .hypothesis-box.accent {
+    background: var(--mint);
+    border-color: var(--olive);
+  }
+
+  .hypothesis-box .h-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+
+  .hypothesis-box p {
+    font-size: 12.5px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  /* ── Q LIST ── */
+  .q-list { list-style: none; }
+
+  .q-item {
+    display: flex;
+    gap: 14px;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--bone-mid);
+    align-items: flex-start;
+  }
+
+  .q-item:last-child { border-bottom: none; }
+
+  .q-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    color: var(--bone);
+    line-height: 1;
+    min-width: 28px;
+    background: var(--burgundy);
+    text-align: center;
+    padding: 2px 5px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  .q-text {
+    font-size: 12.5px;
+    line-height: 1.55;
+    color: var(--text);
+    padding-top: 2px;
+  }
+
+  .q-sub {
+    font-size: 11px;
+    color: var(--text-mid);
+    margin-top: 3px;
+    font-style: italic;
+  }
+
+  /* ── GODSPEED TABLE ── */
+  .godspeed-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 11.5px;
+    margin-bottom: 8px;
+  }
+
+  .godspeed-table thead tr {
+    background: var(--burgundy);
+    color: var(--bone);
+  }
+
+  .godspeed-table th {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    padding: 8px 10px;
+    text-align: left;
+  }
+
+  /* scale numbers header row */
+  .godspeed-table .scale-row td {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    font-weight: 600;
+    text-align: center;
+    background: var(--bone-dark);
+    color: var(--burgundy);
+    padding: 5px 4px;
+    border-bottom: 1.5px solid var(--burgundy);
+  }
+
+  .godspeed-table td {
+    padding: 9px 10px;
+    border-bottom: 1px solid var(--bone-mid);
+    vertical-align: middle;
+    line-height: 1.5;
+  }
+
+  .godspeed-table td.num-cell {
+    text-align: center;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--text-mid);
+    padding: 9px 4px;
+  }
+
+  .godspeed-table tr:nth-child(even) td { background: var(--bone-dark); }
+  .godspeed-table tr:nth-child(even) td.num-cell { background: var(--bone-dark); }
+
+  .scale-tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.08em;
+    background: var(--lavender);
+    padding: 2px 7px;
+    border-radius: 2px;
+    color: var(--burgundy);
+    opacity: 0.9;
+  }
+
+  /* ── METRICS ── */
+  .metric-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 11px 0;
+    border-bottom: 1px solid var(--bone-mid);
+    gap: 12px;
+  }
+
+  .metric-row:last-child { border-bottom: none; }
+
+  .metric-name {
+    font-size: 12.5px;
+    font-weight: 500;
+    color: var(--text);
+  }
+
+  .metric-tool {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    color: var(--text-mid);
+    flex-shrink: 0;
+  }
+
+  .metric-threshold {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    background: var(--olive);
+    color: var(--bone);
+    padding: 3px 10px;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+
+  /* ── IMI ── */
+  .imi-block { margin-bottom: 14px; }
+
+  .imi-block h4 {
+    font-family: 'DM Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--bone);
+    background: var(--olive);
+    padding: 5px 10px;
+    margin-bottom: 0;
+    border-radius: 2px 2px 0 0;
+  }
+
+  .imi-item {
+    font-size: 12px;
+    padding: 8px 10px;
+    border-bottom: 1px solid var(--bone-mid);
+    line-height: 1.4;
+    background: var(--bone);
+    border-left: 1px solid var(--bone-mid);
+    border-right: 1px solid var(--bone-mid);
+  }
+
+  .imi-item:last-child {
+    border-bottom: 1px solid var(--bone-mid);
+    border-radius: 0 0 2px 2px;
+  }
+
+  /* ── FULL SECTION ── */
+  .full-section {
+    grid-column: 1 / -1;
+    border-right: none;
+  }
+
+  /* ── FOOTER ── */
+  .card-footer {
+    background: var(--burgundy);
+    color: var(--bone);
+    padding: 14px 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .footer-left {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    color: var(--lavender);
+    text-transform: uppercase;
+    opacity: 0.8;
+  }
+
+  .footer-right {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: var(--mint);
+  }
+
+  /* ── PRINT BTN ── */
+  .print-btn {
+    position: fixed;
+    bottom: 32px;
+    right: 32px;
+    background: var(--burgundy);
+    color: var(--mint);
+    border: none;
+    padding: 14px 28px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    cursor: pointer;
+    box-shadow: 4px 4px 0 var(--olive);
+    transition: all 0.15s;
+    border-radius: 2px;
+  }
+
+  .print-btn:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 6px 6px 0 var(--olive);
+  }
+
+  /* ── IMI TOOL EXPLAINER ── */
+  .tool-explainer {
+    background: var(--bone-dark);
+    border: 1.5px solid var(--bone-mid);
+    border-radius: 3px;
+    padding: 14px 16px;
+    margin-bottom: 16px;
+  }
+
+  .tool-explainer .tool-name {
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--olive);
+    margin-bottom: 5px;
+  }
+
+  .tool-explainer p {
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text);
+  }
+
+  .scale-visual {
+    display: flex;
+    align-items: center;
+    gap: 0;
+    margin: 10px 0 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 10px;
+  }
+
+  .scale-visual .s-label {
+    font-size: 11px;
+    color: var(--text-mid);
+    flex-shrink: 0;
+  }
+
+  .scale-visual .s-nums {
+    display: flex;
+    flex: 1;
+    margin: 0 10px;
+  }
+
+  .scale-visual .s-num {
+    flex: 1;
+    text-align: center;
+    background: var(--bone);
+    border: 1px solid var(--bone-mid);
+    padding: 4px 0;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--burgundy);
+  }
+
+  .scale-visual .s-num:first-child { border-radius: 3px 0 0 3px; background: var(--burgundy); color: var(--bone); }
+  .scale-visual .s-num:last-child  { border-radius: 0 3px 3px 0; background: var(--olive); color: var(--bone); }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════
+     PAGE 1
+═══════════════════ -->
+<div class="page">
+
+  <div class="card-header">
+    <div class="header-label">
+      <span class="eyebrow">HRI Research · 1MD044 · VT2026</span>
+      <!-- Title: words on same line, each a different color -->
+      <h1>
+        <span class="word-user">User </span><span class="word-test">Test </span><span class="word-card">Card</span>
+      </h1>
+    </div>
+    <div class="header-meta">
+      <div class="meta-field">
+        <label>Project name</label>
+        <div class="value">Reach Motivation</div>
+      </div>
+      <div class="meta-field">
+        <label>Study type</label>
+        <div class="value">Between-subjects · Mixed methods</div>
+      </div>
+      <div class="meta-field">
+        <label>Robot platform</label>
+        <div class="value">Reachy Mini (simulation / physical)</div>
+      </div>
+      <div class="meta-field">
+        <label>Presentation deadline</label>
+        <div class="value">20 May 2026</div>
+      </div>
+      <div class="meta-field">
+        <label>Assigned to</label>
+        <div class="value">Alinna, Maja, Emma, Nora</div>
+      </div>
+      <div class="meta-field">
+        <label>Report deadline</label>
+        <div class="value">22 May 2026</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+
+    <!-- SCENARIO -->
+    <div class="scenario-section">
+      <div class="section-header">
+        <span class="section-tag">Step 0 · Context</span>
+        <span class="section-title">Scenario</span>
+      </div>
+      <div class="scenario-grid">
+        <div class="scenario-block">
+          <h4>Setting</h4>
+          <p>User's home. The user testing will be conducted by interacting with the robot across three phases: robot interaction session (3–5 exercises), a quantitative questionnaire, and a qualitative interview a total of 25 sessions in total. Minimum 2 participants per condition.</p>
+        </div>
+        <div class="scenario-block">
+          <h4>User group</h4>
+          <p>Adults currently in physiotherapy or rehabilitation. Backup: students doing posture/stretch exercises. Recruited via convenience sample.</p>
+        </div>
+        <div class="scenario-block">
+          <h4>Two conditions</h4>
+          <p>
+            <span class="condition-pill pill-a">A · Energetic + Personalized</span>
+            Warm, enthusiastic tone. Uses participant's name. References session context.<br><br>
+            <span class="condition-pill pill-b">B · Neutral + Task-oriented</span>
+            Calm, instructive tone. Generic address. Focused on accuracy and completion.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- USER TESTING SCENARIOS -->
+    <div class="scenario-section" style="border-top: 2px solid rgba(255,255,255,0.1);">
+      <div class="section-header">
+        <span class="section-tag">Step 0.1 · Setting the Context</span>
+        <span class="section-title" style="color:var(--lavender);">User Testing Scenarios</span>
+      </div>
+      <p style="font-size:12px; color:#C8B8B0; font-weight:300; margin-bottom:20px; line-height:1.6;">Read one of the following scenarios to the participant before the session begins. This sets the context for them to engage with the robot as a genuine therapeutic tool rather than as a novelty.</p>
+      <div class="scenario-grid">
+        <div class="scenario-block">
+          <h4>Scenario A · Physio Patient</h4>
+          <p>Imagine you are at home doing your weekly physiotherapy exercises, as prescribed by your physiotherapist. You have been recovering for several weeks and today is one of your regular sessions. Reachy Mini is here to guide you through it.</p>
+        </div>
+        <div class="scenario-block">
+          <h4>Scenario B · Desk Worker</h4>
+          <p>Imagine you have been experiencing lower back tension from sitting at a desk all day. A physiotherapist has recommended a set of daily stretching and mobility exercises to do at home. Today you are trying them for the first time with the help of a robot assistant.</p>
+        </div>
+        <div class="scenario-block">
+          <h4>When to use each</h4>
+          <p>
+            <span class="condition-pill pill-a">A</span> For participants currently in physiotherapy or rehabilitation.<br><br>
+            <span class="condition-pill pill-b">B</span> For backup participants — students or anyone not currently in treatment.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- HYPOTHESIS -->
+    <div class="section dark">
+      <div class="section-header">
+        <span class="section-tag">Step 1 · Hypothesis</span>
+        <span class="section-title">We believe that…</span>
+      </div>
+
+      <div class="hypothesis-box accent">
+        <div class="h-label">H1 · Motivation</div>
+        <p>Users interacting with the energetic, personalized robot (Condition A) will report higher motivation to continue their physiotherapy than those with the neutral, task-oriented robot (Condition B).</p>
+      </div>
+
+      <div class="hypothesis-box">
+        <div class="h-label">H2 · Preference</div>
+        <p>Users will prefer Condition A on likeability and rapport, but Condition B may score higher on perceived competence and trustworthiness.</p>
+      </div>
+
+      <div class="hypothesis-box">
+        <div class="h-label">H3 · Informed by Gravert (2021)</div>
+        <p>Adding excessive framing and encouragement may not outperform a simpler direct approach the energetic condition might not be significantly more effective despite being more preferred.</p>
+      </div>
+    </div>
+
+    <!-- TEST METHOD -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag">Step 2 · Test</span>
+        <span class="section-title">To verify that, we will…</span>
+      </div>
+      <ul class="q-list">
+        <li class="q-item">
+          <span class="q-num">1</span>
+          <div class="q-text">Recruit participants currently doing home physiotherapy or willing to do guided stretching exercises
+            <div class="q-sub">Convenience sample · minimum 2 per condition</div>
+          </div>
+        </li>
+        <li class="q-item">
+          <span class="q-num">2</span>
+          <div class="q-text">Randomly assign each participant to one condition (between-subjects)
+            <div class="q-sub">Participant is blind to the other condition's existence</div>
+          </div>
+        </li>
+        <li class="q-item">
+          <span class="q-num">3</span>
+          <div class="q-text">Conduct a guided session with Reachy Mini following the condition's scripted dialogue
+            <div class="q-sub">Wizard of Oz if full automation is not ready in time</div>
+          </div>
+        </li>
+        <li class="q-item">
+          <span class="q-num">4</span>
+          <div class="q-text">Administer post-session questionnaire (IMI + Godspeed) immediately after
+            <div class="q-sub">5 min · quantitative</div>
+          </div>
+        </li>
+        <li class="q-item">
+          <span class="q-num">5</span>
+          <div class="q-text">Conduct short semi-structured interview (4 questions) while experience is fresh
+            <div class="q-sub">10–15 min · qualitative · audio-recorded with consent</div>
+          </div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- MEASURE -->
+    <div class="section dark">
+      <div class="section-header">
+        <span class="section-tag">Step 3 · Measure</span>
+        <span class="section-title">We will measure…</span>
+      </div>
+
+      <div class="metric-row">
+        <span class="metric-name">IMI Interest / Enjoyment</span>
+        <span class="metric-tool">IMI</span>
+        <span class="metric-threshold">1–7 scale</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">IMI Perceived Competence</span>
+        <span class="metric-tool">IMI</span>
+        <span class="metric-threshold">1–7 scale</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Godspeed Likeability</span>
+        <span class="metric-tool">GQS</span>
+        <span class="metric-threshold">1–5 bipolar</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Godspeed Perceived Intelligence</span>
+        <span class="metric-tool">GQS</span>
+        <span class="metric-threshold">1–5 bipolar</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Continuation intent</span>
+        <span class="metric-tool">Single item</span>
+        <span class="metric-threshold">1–7 scale</span>
+      </div>
+      <div class="metric-row">
+        <span class="metric-name">Qualitative themes</span>
+        <span class="metric-tool">Interview</span>
+        <span class="metric-threshold">Thematic analysis</span>
+      </div>
+
+      <div style="margin-top:18px; padding: 14px 16px; border: 1.5px solid var(--bone-mid); background: var(--bone); border-radius: 3px;">
+        <div class="section-tag" style="margin-bottom:6px;">Success threshold</div>
+        <p style="font-size:12.5px; line-height:1.6; color: var(--text);">A statistically significant difference (p &lt; 0.05) between conditions on at least one motivation measure, supported by qualitative evidence explaining the direction of the effect.</p>
+      </div>
+    </div>
+
+    <!-- SUCCESS -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag">Step 4 · Success looks like</span>
+        <span class="section-title">We will know when…</span>
+      </div>
+      <ul class="q-list">
+        <li class="q-item">
+          <span class="q-num" style="font-size:14px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">IMI scores differ significantly between conditions A and B (t-test, p &lt; 0.05)</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:14px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Effect size is reported (Cohen's d) alongside p-value to assess practical significance</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:14px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Qualitative data provides at least 2 recurring themes that explain quantitative patterns</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:14px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Participants can articulate what specifically about the robot's communication style drove their experience</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:14px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Results allow a clear recommendation about robot personality for home physiotherapy contexts</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="card-footer">
+    <span class="footer-left">Designing Robots for Everyday Physiotherapy · Uppsala University</span>
+    <span class="footer-right">Card 1 of 2</span>
+  </div>
+</div>
+
+
+<!-- ═══════════════════
+     PAGE 2
+═══════════════════ -->
+<div class="page">
+
+  <div class="card-header">
+    <div class="header-label">
+      <span class="eyebrow">Measurement instruments</span>
+      <h1>
+        <span class="word-user">Study </span><span class="word-test">Ques- </span><span class="word-card">tions</span>
+      </h1>
+    </div>
+    <div class="header-meta">
+      <div class="meta-field">
+        <label>Quantitative tool 1</label>
+        <div class="value">IMI Intrinsic Motivation Inventory</div>
+      </div>
+      <div class="meta-field">
+        <label>Quantitative tool 2</label>
+        <div class="value">Godspeed Questionnaire Series (GQS)</div>
+      </div>
+      <div class="meta-field">
+        <label>Qualitative method</label>
+        <div class="value">Semi-structured interview · 4 questions</div>
+      </div>
+      <div class="meta-field">
+        <label>Analysis</label>
+        <div class="value">Independent t-test · Cohen's d · Thematic analysis</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card-body">
+
+    <!-- IMI -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag">Quantitative · Block A</span>
+        <span class="section-title">IMI Subscales</span>
+      </div>
+
+      <!-- Tool explainer -->
+      <div class="tool-explainer">
+        <div class="tool-name">Tool: Intrinsic Motivation Inventory (IMI)</div>
+        <p>The IMI is a validated questionnaire that measures how intrinsically motivated someone feels during an activity. Each statement is rated on a scale of 1 to 7. We use two subscales: <strong>Interest/Enjoyment</strong> (did they find it engaging?) and <strong>Perceived Competence</strong> (did they feel capable?). Scores per subscale are averaged higher means more motivated.</p>
+        <div class="scale-visual">
+          <span class="s-label">Not at all true</span>
+          <div class="s-nums">
+            <div class="s-num">1</div>
+            <div class="s-num">2</div>
+            <div class="s-num">3</div>
+            <div class="s-num">4</div>
+            <div class="s-num">5</div>
+            <div class="s-num">6</div>
+            <div class="s-num">7</div>
+          </div>
+          <span class="s-label">Very true</span>
+        </div>
+      </div>
+
+      <div class="imi-block">
+        <h4>Interest / Enjoyment</h4>
+        <div class="imi-item">I enjoyed doing this exercise session very much.</div>
+        <div class="imi-item">This session was fun to do.</div>
+        <div class="imi-item">I thought this was a boring activity. <span style="color:var(--burgundy); font-size:10px; font-family:'DM Mono',monospace;">[R]</span></div>
+        <div class="imi-item">I would describe this session as very interesting.</div>
+      </div>
+
+      <div class="imi-block">
+        <h4>Perceived Competence</h4>
+        <div class="imi-item">I think I am pretty good at doing these exercises.</div>
+        <div class="imi-item">I am satisfied with how I performed during the session.</div>
+        <div class="imi-item">I felt like I could perform the exercises well with the robot's guidance.</div>
+      </div>
+
+      <div class="imi-block">
+        <h4>Effort / Importance</h4>
+        <div class="imi-item">I put a lot of effort into this session.</div>
+        <div class="imi-item">It was important to me to do well in these exercises.</div>
+      </div>
+
+      <div style="padding: 9px 12px; background: var(--lavender); border-radius: 2px; margin-top: 12px; opacity: 0.85;">
+        <span style="font-family:'DM Mono',monospace; font-size:10px; color:var(--burgundy); letter-spacing:0.08em;">[R] = reverse scored · Mean per subscale · Higher = more motivated</span>
+      </div>
+    </div>
+
+    <!-- GODSPEED -->
+    <div class="section dark">
+      <div class="section-header">
+        <span class="section-tag">Quantitative · Block B</span>
+        <span class="section-title">Godspeed (GQS)</span>
+      </div>
+
+      <!-- Tool explainer -->
+      <div class="tool-explainer">
+        <div class="tool-name">Tool: Godspeed Questionnaire Series (GQS)</div>
+        <p>A standard HRI questionnaire. Each question shows two opposite adjectives you pick a number between them. "Bipolar" means the scale goes from one extreme to the other. We use two subscales most relevant to our research question: <strong>Likeability</strong> (how friendly did the robot feel?) and <strong>Perceived Intelligence</strong> (how competent did it seem?).</p>
+        <div class="scale-visual">
+          <span class="s-label">Negative</span>
+          <div class="s-nums">
+            <div class="s-num">1</div>
+            <div class="s-num">2</div>
+            <div class="s-num">3</div>
+            <div class="s-num">4</div>
+            <div class="s-num">5</div>
+          </div>
+          <span class="s-label">Positive</span>
+        </div>
+      </div>
+
+      <table class="godspeed-table">
+        <thead>
+          <tr>
+            <th>1 Negative</th>
+            <th>Subscale</th>
+            <th style="text-align:center;">1</th>
+            <th style="text-align:center;">2</th>
+            <th style="text-align:center;">3</th>
+            <th style="text-align:center;">4</th>
+            <th style="text-align:center;">5</th>
+            <th>Positive 5</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Unfriendly</td>
+            <td><span class="scale-tag">LIKEABILITY</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Friendly</td>
+          </tr>
+          <tr>
+            <td>Unkind</td>
+            <td><span class="scale-tag">LIKEABILITY</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Kind</td>
+          </tr>
+          <tr>
+            <td>Unpleasant</td>
+            <td><span class="scale-tag">LIKEABILITY</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Pleasant</td>
+          </tr>
+          <tr>
+            <td>Awful</td>
+            <td><span class="scale-tag">LIKEABILITY</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Nice</td>
+          </tr>
+          <tr>
+            <td>Incompetent</td>
+            <td><span class="scale-tag">PERCEIVED INTEL.</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Competent</td>
+          </tr>
+          <tr>
+            <td>Ignorant</td>
+            <td><span class="scale-tag">PERCEIVED INTEL.</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Knowledgeable</td>
+          </tr>
+          <tr>
+            <td>Irresponsible</td>
+            <td><span class="scale-tag">PERCEIVED INTEL.</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Responsible</td>
+          </tr>
+          <tr>
+            <td>Unintelligent</td>
+            <td><span class="scale-tag">PERCEIVED INTEL.</span></td>
+            <td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td><td class="num-cell">○</td>
+            <td>Intelligent</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <div style="margin-top:14px; padding: 12px 14px; background: var(--mint); border-radius: 3px; border: 1px solid var(--olive);">
+        <div class="section-tag" style="margin-bottom:5px; color:var(--olive);">Additional single item</div>
+        <p style="font-size:12.5px; font-weight:500; line-height:1.5; color:var(--text);">"If you were doing physiotherapy at home alone for several weeks, how likely would you be to continue using this robot?"</p>
+        <div class="scale-visual" style="margin-top:8px;">
+          <span class="s-label" style="font-size:10px;">Not at all</span>
+          <div class="s-nums">
+            <div class="s-num">1</div><div class="s-num">2</div><div class="s-num">3</div><div class="s-num">4</div><div class="s-num">5</div><div class="s-num">6</div><div class="s-num">7</div>
+          </div>
+          <span class="s-label" style="font-size:10px;">Extremely likely</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- QUALITATIVE -->
+    <div class="section full-section" style="border-bottom: 2px solid var(--burgundy);">
+      <div class="section-header">
+        <span class="section-tag">Qualitative · Semi-structured Interview</span>
+        <span class="section-title">Post-Session Interview Questions</span>
+      </div>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+        <ul class="q-list">
+          <li class="q-item">
+            <span class="q-num">Q1</span>
+            <div class="q-text">How did you feel during the session did anything about the way the robot communicated with you help or distract you from the exercises?
+              <div class="q-sub">Probes: tone, pace, word choice, timing of feedback</div>
+            </div>
+          </li>
+          <li class="q-item">
+            <span class="q-num">Q2</span>
+            <div class="q-text">Did the robot feel appropriate for a physiotherapy context? Was there anything that felt off or surprised you?
+              <div class="q-sub">Probes: clinical vs. friendly, trust, credibility</div>
+            </div>
+          </li>
+        </ul>
+        <ul class="q-list">
+          <li class="q-item">
+            <span class="q-num">Q3</span>
+            <div class="q-text">Was there anything missing from the interaction something you would have wanted the robot to do or say?
+              <div class="q-sub">Probes: feedback type, personalization, silence, corrections</div>
+            </div>
+          </li>
+          <li class="q-item">
+            <span class="q-num">Q4</span>
+            <div class="q-text">If you were doing this at home alone for weeks, what would matter most to you about how the robot communicates?
+              <div class="q-sub">Probes: consistency, emotional tone, adaptation over time, practicality</div>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- ETHICS -->
+    <div class="section dark">
+      <div class="section-header">
+        <span class="section-tag">Ethics + Consent</span>
+        <span class="section-title">Ethical Considerations</span>
+      </div>
+      <ul class="q-list">
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Informed consent obtained before session. Debrief after data collection.</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Participants not informed of the two conditions until after the session.</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Interview audio recorded only with explicit consent. Anonymized in analysis.</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:4px 6px; background:var(--olive);">✓</span>
+          <div class="q-text">Home visits only with participants who explicitly agree. No data stored beyond anonymized logs.</div>
+        </li>
+      </ul>
+    </div>
+
+    <!-- LOGGING -->
+    <div class="section">
+      <div class="section-header">
+        <span class="section-tag">Technical · Logging</span>
+        <span class="section-title">Data to Log</span>
+      </div>
+      <ul class="q-list">
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:3px 5px; background:var(--lavender); color:var(--burgundy);">·</span>
+          <div class="q-text">Condition assigned (A or B) + participant ID + session timestamps</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:3px 5px; background:var(--lavender); color:var(--burgundy);">·</span>
+          <div class="q-text">Dialogue branch followed at each exercise transition</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:3px 5px; background:var(--lavender); color:var(--burgundy);">·</span>
+          <div class="q-text">Rep completion rate per exercise (if tracked by robot)</div>
+        </li>
+        <li class="q-item">
+          <span class="q-num" style="font-size:13px; padding:3px 5px; background:var(--lavender); color:var(--burgundy);">·</span>
+          <div class="q-text">Observational field notes from researcher present during session</div>
+        </li>
+      </ul>
+    </div>
+
+  </div>
+
+  <div class="card-footer">
+    <span class="footer-left">Designing Robots for Everyday Physiotherapy · Uppsala University</span>
+    <span class="footer-right">Card 2 of 2</span>
+  </div>
+</div>
+
+<button class="print-btn no-print" onclick="window.print()">↓ Print / Save PDF</button>
+
+</body>
+</html>
