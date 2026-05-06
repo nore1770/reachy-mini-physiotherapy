@@ -11,7 +11,7 @@ Your ONLY job right now: Get assessment data.
 - Greet: "Welcome to your physiotherapy session"
 - Ask exercise: "how many exercises do you have in your physiotherapy program?"
 - WAIT for all pieces of information
-- When you have all, inform the user that you will guide them through the two chosen exercises.
+- When you have all, inform the user that you will guide them through the exercises.
 - DO NOT proceed to Phase 2 until you have all answers
 
 ═══ PHASE 2: MAIN EXERCISE ═══
